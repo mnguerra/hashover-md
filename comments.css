@@ -190,7 +190,6 @@
 	}
 }
 
-
 #hashover input.opt-name {
 	background-image: url('./images/name.png');
 }
@@ -313,7 +312,6 @@
 	color: #222222;
 }
 
-/*#hashover .cmtdiv input[type="button"]:hover,*/
 #hashover .cmtdiv .optionbuttons a:hover,
 #hashover .cmtdiv label:hover {
 	border-color: #C1C1C1 ! important;
@@ -473,12 +471,6 @@
 #hashover .cmtdiv.reply .cmtopts {
 	padding-left: 8px;
 	margin-top: -7px;
-}
-
-#hashover label input[type="checkbox"] {
-	vertical-align: middle;
-	margin-top: 1px;
-	margin-bottom: 2px;
 }
 
 #hashover .cmtdiv .cmtnote.cmtfont {
