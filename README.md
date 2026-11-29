@@ -99,7 +99,8 @@ The following JavaScript tag may be used with any or all of the following variab
 You may set the "count_link" query to display only a comment count linking to a specified page's comments. For example the following code will display "9 Comments (11 counting replies)".
 
 ```
-<script src="/hashover-md/comments.php?count_link=http://example.com/%3Farticle=firefoxs-inspector-tool-as-3d-modeler-seriously"></script>
+<script src="/hashover-md/comments.php?count_link=http://example.com/%3Farticle=firefoxs-inspector-tool-as-3d-modeler-seriously">
+</script>
 ```
 
 Identify an HTML element as "cmtcount" `<span id="cmtcount"></span>` for example, and that element will display a comment count. This is useful in creating comment "widgets" / "buttons" that display the comment count and link to the comment section. The following code displays a link similar to the previous code:
@@ -112,7 +113,14 @@ Or load the comment's JavaScript asynchronously:
 
 ```
 <div id="hashover-md"></div>
-<script type="text/javascript">(function() { var s = document.createElement('script'), t = document.getElementsByTagName('script')[0]; s.type = 'text/javascript'; s.async = true; s.src = "/hashover-md/comments.php"; t.parentNode.insertBefore(s, t); })();</script>
+<script type="text/javascript">
+(function() { 
+    var s = document.createElement('script'), t = document.getElementsByTagName('script')[0];
+    s.type = 'text/javascript';
+    s.async = true; s.src = "/hashover-md/comments.php";
+    t.parentNode.insertBefore(s, t);
+})();
+</script>
 ```
 
 
@@ -152,7 +160,12 @@ A canonical URL uses the [canonical link element](http://en.wikipedia.org/wiki/C
 The following JavaScript will automatically use the URL in the canonical link element:
 
 ```
-<script>var canon_url = (document.querySelector('link[rel="canonical"]') != null) ? '?canon_url=' + encodeURIComponent(document.querySelector('link[rel="canonical"]').getAttribute('href')) : ''; document.write('<script src="/hashover-md/comments.php' + canon_url + '"><\/script>');</script>
+<script>
+var canon_url = 
+    (document.querySelector('link[rel="canonical"]') != null) ?
+     '?canon_url=' + encodeURIComponent(document.querySelector('link[rel="canonical"]').getAttribute('href')) : '';
+    document.write('<script src="/hashover-md/comments.php' + canon_url + '"><\/script>');
+</script>
 ```
 
 **Need more control than a canonical URL offers?**
